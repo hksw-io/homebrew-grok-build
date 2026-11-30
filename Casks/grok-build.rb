@@ -2,11 +2,11 @@ cask "grok-build" do
   arch arm: "aarch64", intel: "x86_64"
   os macos: "macos", linux: "linux"
 
-  version "1.0.94"
-  sha256 arm:          "ad65f7f4d96aa36b2997b8d68850d3b35d3a5300bca8c45d4085c948693d1763",
-         intel:        "2def1f317779c0803d761c4c7d33439d845a023c3a74eb0160703ad58ee51a75",
-         arm64_linux:  "e81b33e829908a9782cd6f8395eb207bebfc10132d72e25ce0837a1791ee4ea0",
-         x86_64_linux: "76fe0e1402af0c1734b5c45a2147e606868febe763f9c86078e5db46addfc8cc"
+  version "1.0.95"
+  sha256 arm:          "ef3855ce1555842d73099d51cd8d16851118ce07a36007ff8f911469b14d23f8",
+         intel:        "dbfd17c6e5398eedbad7af21539c716ec4910f4aaeb1b5d505257398301b6e40",
+         arm64_linux:  "58fe24ef58fe48043e6834f432fbbed8fac5103419a539fa99cd574d66ce4897",
+         x86_64_linux: "8ef02d49cd362871beebfbca5fbdddaf374afcae0badd234a51f8300bccfec34"
 
   url "https://x.ai/cli/grok-#{version}-#{os}-#{arch}"
   name "Grok Build"
