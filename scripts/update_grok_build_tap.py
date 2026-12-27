@@ -26,11 +26,11 @@ GH_TOKEN = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
 GIT_USER_NAME = os.environ.get("GIT_USER_NAME")
 GIT_USER_EMAIL = os.environ.get("GIT_USER_EMAIL")
 API_BASE = "https://api.github.com"
-PRIMARY_BASE_URL = "https://x.ai/cli"
-FALLBACK_BASE_URL = "https://storage.googleapis.com/grok-build-public-artifacts/cli"
+PRIMARY_BASE_URL = "https://x.ai/cli/unified-alpha"
+FALLBACK_BASE_URL = "https://storage.googleapis.com/grok-build-public-artifacts/cli/unified-alpha"
 ALPHA_MARKER_URLS = (
-    f"{PRIMARY_BASE_URL}/alpha",
-    f"{FALLBACK_BASE_URL}/alpha",
+    f"{PRIMARY_BASE_URL}/latest",
+    f"{FALLBACK_BASE_URL}/latest",
 )
 RETRYABLE_HTTP_CODES = {403, 408, 429, 500, 502, 503, 504}
 REQUIRED_ASSETS = {
@@ -93,6 +93,7 @@ def git(
         text=True,
         capture_output=capture_output,
         env=process_env,
+        timeout=120,
     )
 
 
@@ -229,7 +230,7 @@ def fetch_latest_version() -> str:
 
 
 def asset_urls(version: str, platform: str) -> tuple[str, str]:
-    filename = f"grok-{version}-{platform}"
+    filename = f"agent-host-{version}-{platform}"
     return (
         f"{PRIMARY_BASE_URL}/{filename}",
         f"{FALLBACK_BASE_URL}/{filename}",
@@ -328,19 +329,20 @@ def render_cask(release: ReleaseInfo) -> str:
          arm64_linux:  "{release.sha256["arm64_linux"]}",
          x86_64_linux: "{release.sha256["x86_64_linux"]}"
 
-  url "{PRIMARY_BASE_URL}/grok-#{{version}}-#{{os}}-#{{arch}}"
+  url "{PRIMARY_BASE_URL}/agent-host-#{{version}}-#{{os}}-#{{arch}}"
   name "Grok Build"
   desc "Extensible coding agent for the terminal"
-  homepage "https://x.ai/build", browsed: "2026-08-13"
+  homepage "https://grok.com/product/build"
 
   livecheck do
-    url "{PRIMARY_BASE_URL}/alpha"
+    url "{PRIMARY_BASE_URL}/latest"
     regex(/^v?(\\d+(?:\\.\\d+)+(?:-[a-z0-9_]+(?:\\.[a-z0-9_]+)*)?)$/i)
   end
 
-  binary "grok-#{{version}}-#{{os}}-#{{arch}}", target: "grok"
-  binary "grok-#{{version}}-#{{os}}-#{{arch}}", target: "agent"
-  generate_completions_from_executable "grok-#{{version}}-#{{os}}-#{{arch}}", "completions", base_name: "grok"
+  binary "agent-host-#{{version}}-#{{os}}-#{{arch}}", target: "grok"
+  binary "agent-host-#{{version}}-#{{os}}-#{{arch}}", target: "agent"
+  binary "agent-host-#{{version}}-#{{os}}-#{{arch}}", target: "agent-host"
+  generate_completions_from_executable "agent-host-#{{version}}-#{{os}}-#{{arch}}", "completions", base_name: "grok"
 
   zap rmdir: "~/.grok"
 end

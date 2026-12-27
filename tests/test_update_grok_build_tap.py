@@ -49,8 +49,8 @@ class GrokBuildTapTests(unittest.TestCase):
         self.assertEqual(
             updater.asset_urls("1.0.5", "macos-aarch64"),
             (
-                "https://x.ai/cli/grok-1.0.5-macos-aarch64",
-                "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.5-macos-aarch64",
+                "https://x.ai/cli/unified-alpha/agent-host-1.0.5-macos-aarch64",
+                "https://storage.googleapis.com/grok-build-public-artifacts/cli/unified-alpha/agent-host-1.0.5-macos-aarch64",
             ),
         )
 
@@ -82,10 +82,11 @@ class GrokBuildTapTests(unittest.TestCase):
         self.assertIn('cask "grok-build"', content)
         self.assertIn('arch arm: "aarch64", intel: "x86_64"', content)
         self.assertIn('os macos: "macos", linux: "linux"', content)
-        self.assertIn('url "https://x.ai/cli/grok-#{version}-#{os}-#{arch}"', content)
-        self.assertIn('url "https://x.ai/cli/alpha"', content)
+        self.assertIn('url "https://x.ai/cli/unified-alpha/agent-host-#{version}-#{os}-#{arch}"', content)
+        self.assertIn('url "https://x.ai/cli/unified-alpha/latest"', content)
         self.assertIn('target: "grok"', content)
         self.assertIn('target: "agent"', content)
+        self.assertIn('target: "agent-host"', content)
         self.assertIn('generate_completions_from_executable', content)
         self.assertIn('zap rmdir: "~/.grok"', content)
 
@@ -127,9 +128,9 @@ class GrokBuildTapTests(unittest.TestCase):
 
     def test_release_body_links_official_marker_and_artifacts(self) -> None:
         body = updater.release_body(self.make_release(), active_version="1.0.5", cask_updated=True)
-        self.assertIn("https://x.ai/cli/alpha", body)
+        self.assertIn("https://x.ai/cli/unified-alpha/latest", body)
         for platform in updater.REQUIRED_ASSETS.values():
-            self.assertIn(f"https://x.ai/cli/grok-1.0.5-{platform}", body)
+            self.assertIn(f"https://x.ai/cli/unified-alpha/agent-host-1.0.5-{platform}", body)
 
     def test_push_remote_url_does_not_embed_credentials(self) -> None:
         self.assertEqual(

@@ -1,12 +1,12 @@
 # Homebrew Tap for Grok Build
 
-Community-maintained Homebrew tap based on Homebrew's official `grok-build` cask and updated directly from xAI's fast-moving `alpha` release channel every 5 minutes.
+Community-maintained Homebrew tap based on Homebrew's official `grok-build` cask and updated directly from xAI's fast-moving `unified-alpha` release feed every 5 minutes.
 
 ## Why This Exists
 
-The official Homebrew cask is the right default if you only want xAI's stable channel, but its pull-request update cycle and stable-only policy can lag behind newer Grok Build releases. This tap keeps the official cask shape while checking xAI's `alpha` marker every 5 minutes.
+The official Homebrew cask is the right default if you only want xAI's stable channel, but its pull-request update cycle and stable-only policy can lag behind newer Grok Build releases. This tap keeps the official cask shape while checking the `unified-alpha` feed every 5 minutes.
 
-Both casks install the same upstream binaries and expose the same commands. The difference is update cadence:
+Both casks install xAI's unified build and expose the same commands: `grok`, `agent` and `agent-host`. The difference is the feed they follow:
 
 - `brew install --cask grok-build` installs Homebrew's official cask
 - `brew install --cask hksw-io/grok-build/grok-build` installs this faster-moving alpha-channel mirror
@@ -31,7 +31,7 @@ export HOMEBREW_UPGRADE_GREEDY=1
 
 ## Version Policy
 
-This tap polls xAI's `alpha` marker every 5 minutes. The alpha channel is xAI's newest published Grok Build version and may move ahead of `stable`.
+This tap polls xAI's `unified-alpha` feed every 5 minutes. It carries the newest published version of the unified build and may move ahead of the stable `unified` feed. The older 1.0 feed at `https://x.ai/cli/alpha` is no longer followed.
 
 The active cask follows a "highest seen wins" policy:
 
@@ -45,14 +45,14 @@ This matches the rollback protection used by the other HKSW fast-moving taps.
 
 This tap polls xAI's official release endpoints:
 
-- `https://x.ai/cli/alpha`
-- `https://x.ai/cli/grok-<version>-<os>-<architecture>`
+- `https://x.ai/cli/unified-alpha/latest`
+- `https://x.ai/cli/unified-alpha/agent-host-<version>-<os>-<architecture>`
 
-xAI publishes four binaries used by the Homebrew cask: Apple Silicon macOS, Intel macOS, ARM64 Linux, and x86_64 Linux. Because the release service does not publish a checksum manifest, the updater streams each new binary through SHA-256 before rendering the cask. It does not retain the downloaded binaries.
+xAI publishes four binaries used by the Homebrew cask: Apple Silicon macOS, Intel macOS, ARM64 Linux, and x86_64 Linux. The updater streams each new binary through SHA-256 before rendering the cask, so every checksum describes the bytes that are actually served. It does not retain the downloaded binaries.
 
 Each newly observed alpha-channel version:
 
-- creates a matching git tag such as `v1.0.8`
+- creates a matching git tag such as `v2.0.30`
 - creates a GitHub Release in `hksw-io/homebrew-grok-build`
 - updates `Casks/grok-build.rb` only if that version outranks the current active version
 
